@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\product\product;
+use App\Models\product\Review;
+
+class HomeController extends Controller
+{
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function index()
+    {
+        $products= product::select ()-> orderBy('id','desc')->take('4')-> get();
+        $reviews= Review::select ()-> orderBy('id','desc')->take('4')-> get();
+
+        return view('home',compact('products','reviews'));
+    }
+    public function services()
+    {
+
+        return view('pages.services');
+    }
+
+    public function about()
+    {
+
+        return view('pages.about');
+    }
+
+    public function contact()
+    {
+
+        return view('pages.contact');
+    }
+}
